@@ -1,11 +1,11 @@
 package lotto.controller;
 
-import lotto.model.Lotto;
-import lotto.model.LottoMachine;
-import lotto.model.WinningLotto;
+import lotto.model.*;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+
 import java.util.List;
+import java.util.Map;
 
 public class LottoController {
 
@@ -30,6 +30,11 @@ public class LottoController {
         int bonusNumber = inputView.readBonusNumber();
 
         WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
-        // 이후 단계: 결과 계산 및 출력
+
+        ResultCalculator resultCalculator = new ResultCalculator();
+        Map<Rank, Integer> result = resultCalculator.calculate(lottos, winningLotto);
+
+        Statistics statistics = new Statistics(result, purchaseAmount);
+        outputView.printStatistics(statistics);
     }
 }
