@@ -18,7 +18,6 @@ public class OutputView {
     }
 
     public void printStatistics(Statistics statistics) {
-        System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---");
 
@@ -36,13 +35,13 @@ public class OutputView {
 
     private void printRank(Rank rank, int count) {
         StringBuilder sb = new StringBuilder();
-        sb.append(rank.getMatchCount()).append("개 일치 ");
+        sb.append(rank.getMatchCount()).append("개 일치");
 
         if (rank.hasBonus()) {
-            sb.append(", 보너스 볼 일치 ");
+            sb.append(", 보너스 볼 일치");
         }
 
-        sb.append(String.format("(%s원) - %d개", String.format("%,d", rank.getPrize()), count));
+        sb.append(String.format(" (%s원) - %d개", String.format("%,d", rank.getPrize()), count));
         System.out.println(sb);
     }
 }
