@@ -1,5 +1,6 @@
 package lotto.model;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,7 @@ public class ResultCalculator {
         Map<Rank, Integer> results = new EnumMap<>(Rank.class);
 
         for (Lotto lotto : lottos) {
-            Rank rank = getRank(lotto, winningLotto);
+            Rank rank = getRank(new Lotto(new ArrayList<>(lotto.getNumbers())), winningLotto);
             results.put(rank, results.getOrDefault(rank, 0) + 1);
         }
         return results;

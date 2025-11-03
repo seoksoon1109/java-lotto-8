@@ -1,5 +1,6 @@
 package lotto.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class WinningLotto {
@@ -8,7 +9,7 @@ public class WinningLotto {
 
     public WinningLotto(List<Integer> winningNumbers, int bonusNumber) {
         validate(winningNumbers, bonusNumber);
-        this.winningLotto = new Lotto(winningNumbers);
+        this.winningLotto = new Lotto(new ArrayList<>(winningNumbers));
         this.bonusNumber = bonusNumber;
     }
 
